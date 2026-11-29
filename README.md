@@ -5,7 +5,7 @@ This is my modified version of [Lab 1 of the FastAPI series](https://github.com/
 from the MLOps course. The original served a Decision Tree trained on Iris. This version reworks the
 **API layer** (the lab's core concept) and also switches the dataset and model.
 
-See [What I changed](#what-i-changed) for the full list.
+See [What I changed](#5-what-i-changed) for the full list.
 
 ---
 
