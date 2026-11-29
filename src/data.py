@@ -1,27 +1,19 @@
-import numpy as np
-from sklearn.datasets import load_iris
+"""Data loading and splitting for the Wine dataset."""
+from sklearn.datasets import load_wine
 from sklearn.model_selection import train_test_split
 
+RANDOM_STATE = 42
+TEST_SIZE = 0.2
+
+
 def load_data():
-    """
-    Load the Iris dataset and return the features and target values.
-    Returns:
-        X (numpy.ndarray): The features of the Iris dataset.
-        y (numpy.ndarray): The target values of the Iris dataset.
-    """
-    iris = load_iris()
-    X = iris.data
-    y = iris.target
-    return X, y
+    """Return features X, labels y, feature names and class names."""
+    wine = load_wine()
+    return wine.data, wine.target, list(wine.feature_names), list(wine.target_names)
+
 
 def split_data(X, y):
-    """
-    Split the data into training and testing sets.
-    Args:
-        X (numpy.ndarray): The features of the dataset.
-        y (numpy.ndarray): The target values of the dataset.
-    Returns:
-        X_train, X_test, y_train, y_test (tuple): The split dataset.
-    """
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=12)
-    return X_train, X_test, y_train, y_test
+    """Stratified train/test split so every class appears in both sets."""
+    return train_test_split(
+        X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
+    )
